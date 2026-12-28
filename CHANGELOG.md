@@ -4,7 +4,7 @@ This project follows [Semantic Versioning](https://semver.org/) from 1.0.0. Unti
 minor versions may change the report format; `schema_version` in every report says which
 format it uses.
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-27
 
 First public release.
 
