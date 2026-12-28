@@ -1,0 +1,14 @@
+{
+  "name": "code-performance",
+  "displayName": "Code Performance",
+  "version": "0.2.0",
+  "description": "Check whether a change made code faster or slower, by measuring CPU time and memory before and after. For web services, it compares the cost of each request and whether the responses changed. For slow code, tests, scripts and jobs, high memory use, services that cost too much to run, and cloud bills driven by compute.",
+  "author": { "name": "Yasar Ayhan Kaya" },
+  "license": "Apache-2.0",
+  "homepage": "https://yasarayhankaya.github.io/code-performance/",
+  "repository": "https://github.com/yasarayhankaya/code-performance",
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/yasarayhankaya/code-performance#readme",
+  "supportUrl": "https://github.com/yasarayhankaya/code-performance/issues",
+  "privacyPolicyUrl": "https://github.com/yasarayhankaya/code-performance/blob/main/PRIVACY.md"
+}

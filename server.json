@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.yasarayhankaya/code-performance",
+  "title": "Code Performance",
+  "description": "Does a change make code faster or lower a cloud bill? Measures CPU and memory before and after.",
+  "version": "0.2.0",
+  "repository": { "url": "https://github.com/yasarayhankaya/code-performance", "source": "github" },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "code-performance",
+      "version": "0.2.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

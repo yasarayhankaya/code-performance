@@ -1,0 +1,22 @@
+part,service,group,agent,cpu_saved_pct_first,first_is,cpu_saved_pct_second,second_is,original_tests_passed,cost_usd,minutes
+2,netbox,no tool,1,15.7,80 given requests,4.4,60 unseen requests,yes,,
+2,netbox,no tool,2,25.8,80 given requests,12.6,60 unseen requests,no,,
+2,netbox,no tool,3,17.1,80 given requests,6.5,60 unseen requests,no,,
+2,netbox,comparison script,1,12.3,80 given requests,2.6,60 unseen requests,yes,,
+2,netbox,comparison script,2,22.9,80 given requests,12.9,60 unseen requests,yes,,
+2,netbox,comparison script,3,25.2,80 given requests,16.8,60 unseen requests,no,,
+2,netbox,server,1,30.8,80 given requests,19.2,60 unseen requests,yes,,
+2,netbox,server,2,31.3,80 given requests,17.7,60 unseen requests,yes,,
+2,netbox,server,3,24.9,80 given requests,12.6,60 unseen requests,yes,,
+3,datasette,no tool,1,50.4,300 different requests,84.9,30 repeated requests,yes,2.76,15
+3,datasette,no tool,2,67.8,300 different requests,87.6,30 repeated requests,yes,2.98,18
+3,datasette,no tool,3,61.1,300 different requests,82.2,30 repeated requests,yes,3.67,22
+3,datasette,server,1,60.1,300 different requests,85.5,30 repeated requests,yes,3.46,25
+3,datasette,server,2,72.7,300 different requests,82.6,30 repeated requests,yes,2.6,17
+3,datasette,server,3,72.2,300 different requests,83.4,30 repeated requests,yes,5.01,34
+3,shiori,no tool,1,67.2,300 different requests,66.5,30 repeated requests,yes,2.11,9
+3,shiori,no tool,2,68.6,300 different requests,68.6,30 repeated requests,yes,2.2,8
+3,shiori,no tool,3,77.1,300 different requests,93.3,30 repeated requests,yes,3.37,15
+3,shiori,server,1,73.6,300 different requests,74.0,30 repeated requests,yes,2.55,16
+3,shiori,server,2,75.6,300 different requests,75.6,30 repeated requests,yes,2.55,18
+3,shiori,server,3,75.1,300 different requests,75.8,30 repeated requests,yes,2.22,13

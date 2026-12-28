@@ -1,0 +1,12 @@
+{
+  "name": "code-performance",
+  "description": "Measure what your code costs to run",
+  "owner": { "name": "Yasar Ayhan Kaya" },
+  "plugins": [
+    {
+      "name": "code-performance",
+      "source": "./plugins/code-performance",
+      "description": "Check whether a change made code faster or slower, by measuring CPU time and memory before and after. For web services, it compares the cost of each request and whether the responses changed. For slow code, tests, scripts and jobs, high memory use, services that cost too much to run, and cloud bills driven by compute."
+    }
+  ]
+}

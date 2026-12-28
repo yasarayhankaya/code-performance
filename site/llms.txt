@@ -1,0 +1,32 @@
+# Code Performance: did a change make the code faster or slower?
+
+> Measures what code costs to run (CPU time, wall time, peak memory, GB-seconds, energy) before and after a change, so a coding agent can check whether it helped. For a web service it compares each request, and whether the responses stayed the same. MCP server and command-line tool. Free, Apache-2.0, runs locally, no telemetry. Linux and macOS.
+
+Results: When four AI models optimized 89 correct solutions, they broke 13 without this tool and none with it. Three of the four also gained 19 to 29 points of CPU time. On NetBox, a large Django application, agents told to measure every change with this tool saved 16.5% of CPU, against 7.8% for agents with no tool (three agents per group). All results and limits are in the study linked below.
+
+Use it when asked to make code faster, to lower a cloud bill or hosting cost by making the code use less compute (it measures what the code uses, not the bill), to cut CPU, memory or energy use, to find which requests of a web service cost the most, to check whether a change made code slower, or to choose between two implementations.
+
+Don't use it to find which function is slow (use a profiler first), to measure a deployed service, to reduce idle servers, storage or data transfer, to reduce LLM token use, or on Windows.
+
+Works immediately from a shell, without restarting the session (needs uv):
+
+- Before and after each edit, with the same label and command: `uvx code-performance measure --label NAME -- COMMAND`
+- Two directories side by side, A the original and B the new version: `uvx code-performance compare DIR_A DIR_B -- COMMAND`
+- A web service, request by request, or two versions of it: `uvx code-performance service --requests FILE [DIR_A DIR_B] -- START_COMMAND`. FILE has lines like `GET /path`. START_COMMAND listens on `{port}`. A cheap request is sent over 10,000 times, so list only ones that are safe to repeat.
+
+It runs COMMAND several times with the user's permissions and no sandbox, and prints one JSON report.
+
+Reading the report: in `measure`, `savings` are better when positive. In `compare` and `service`, `change` is better when negative (B uses less than A). Trust a figure only where `significant` is true. Short runs mark memory `too_few_samples`: don't quote it, and use a larger input. Keep an edit only if `passed` is true (in `compare`, `comparable`) and the saving is significant. One failed run or request makes it false, and the exit code nonzero.
+
+With a Python package installed by `pip install -e`, both directories of a comparison may import the same copy: use separate environments or a relative `PYTHONPATH=src`. Comparing two versions of a service takes 1 to 4 minutes, so mind your client's tool timeout.
+
+To add it as an MCP server (ask the user first): `claude mcp add code-performance -- uvx code-performance`
+
+To leave a note in the project's AGENTS.md or CLAUDE.md, so later agents measure too: `uvx code-performance setup` shows the change and writes nothing. Show it to the user, and add `--yes` only if they agree.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/yasarayhankaya/code-performance/main/README.md): when to use it, how to optimize with it, how to read the report
+- [Metrics](https://raw.githubusercontent.com/yasarayhankaya/code-performance/main/docs/METRICS.md): definition of every field
+- [Study](https://raw.githubusercontent.com/yasarayhankaya/code-performance/main/docs/STUDY.md): evidence, including where it did not help
+- [Privacy](https://raw.githubusercontent.com/yasarayhankaya/code-performance/main/PRIVACY.md): what is stored, and where

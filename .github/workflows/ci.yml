@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    name: Unit tests (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      # Fast suite only; the toolchain-dependent adapter tests run in `adapters`.
+      - run: pytest -m "not integration"
+
+  test-macos:
+    name: Unit tests (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: pytest -m "not integration"
+
+  adapters:
+    name: Adapter validation (Go/Node/JVM/Rust/Ruby/.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          # No go.sum in this repo (test projects are created in temp dirs).
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          # No pom.xml in this repo (the JVM test scaffolds one in a temp dir),
+          # so there is nothing for the maven cache to key on — leave it off.
+      # Rust + Ruby + .NET toolchains for the Tier-2 adapter integration tests.
+      # (ubuntu runners ship Docker + cargo + ruby, but pin Rust/.NET explicitly.)
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: pip install -e ".[dev]"
+      # Real end-to-end measure on minimal Go/Node/JVM/Rust/Ruby/.NET projects, plus
+      # the isolation runner (cpuset + Docker cpuset). Proves multi-language + sandbox
+      # parity on a real Linux + Docker host. Toolchain-less cases self-skip.
+      - run: pytest -m integration -v

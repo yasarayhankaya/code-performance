@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "code-performance"
+dynamic = ["version"]
+description = "Check whether a code change cuts CPU time and memory, to speed up code or lower a cloud bill. Measures before and after. MCP server and CLI for coding agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Yasar Ayhan Kaya" }]
+keywords = ["mcp", "mcp-server", "performance", "optimization", "speed-up", "slow-code", "profiling", "benchmark", "cpu", "memory", "energy", "cost", "cloud-cost", "coding-agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  # Windows is untested and unsupported; see the README.
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS :: MacOS X",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  # mcp 2.0 removed `mcp.server.fastmcp`. Before 1.23, mcp breaks with current pydantic.
+  "mcp>=1.25,<2.0",
+  "psutil>=5.9",
+  # mcp pulls this in. From 49 it has no Intel Mac wheels, so installing would compile Rust.
+  "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+code-performance = "code_performance.server:main"
+
+[project.urls]
+Homepage = "https://yasarayhankaya.github.io/code-performance/"
+Repository = "https://github.com/yasarayhankaya/code-performance"
+Issues = "https://github.com/yasarayhankaya/code-performance/issues"
+
+[tool.hatch.version]
+path = "src/code_performance/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/code_performance"]
+
+# An allow-list, so nothing else in the repository can end up in the package.
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "docs/METRICS.md", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "integration: end-to-end tests that need real toolchains (Go/Node/JVM/Rust/Ruby/.NET) or Docker; skipped when absent.",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
