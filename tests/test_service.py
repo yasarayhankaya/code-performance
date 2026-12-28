@@ -15,7 +15,7 @@ from code_performance.core import service
 from code_performance.server import compare, main, measure, measure_service
 
 APP = """
-import json, os, socket, sys, time
+import json, os, socket, socketserver, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 MID = 20000
@@ -67,7 +67,13 @@ class H(BaseHTTPRequestHandler):
         good = self.headers.get("X-Key") == "s3cret-value"
         self.reply(200 if good else 401, b"")
 
-ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        # The stock one looks up this machine's name, which took 35 s on GitHub's Macs.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+Server(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
 """
 DB = """
 import socketserver, sys, threading

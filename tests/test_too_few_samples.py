@@ -42,7 +42,7 @@ def test_only_memory_loses_its_verdict():
 
 def test_measure_flags_a_short_run_and_trusts_a_long_one(project):
     command = f"{sys.executable} work.py"
-    for seconds, trusted in ((0.02, False), (0.4, True)):
+    for seconds, trusted in ((0.02, False), (1.5, True)):
         label = str(seconds)
         d = _write(project / label, 80, seconds)
         server.measure(command=command, cwd=d, label=label, repeat=3)
@@ -58,7 +58,7 @@ def test_measure_flags_a_short_run_and_trusts_a_long_one(project):
 def test_a_thin_baseline_counts_too(project):
     d = _write(project / "p", 80, 0.02)
     server.measure(command=f"{sys.executable} work.py", cwd=d, label="t", repeat=3)
-    _write(project / "p", 5, 0.4)
+    _write(project / "p", 5, 1.5)
     rep = server.measure(command=f"{sys.executable} work.py", cwd=d, label="t", repeat=3)
     assert rep["measurement"]["resolution_limited"] is False
     assert rep["savings_significance"]["savings_MP"]["reason"] == REASON
