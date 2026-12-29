@@ -4,8 +4,18 @@ Lets Claude measure whether a change made your code cheaper or costlier to run: 
 memory, memory over time, energy and optional IO. For a web service, it compares each request. It includes the Code Performance server and a skill
 that has Claude measure before and after each edit and keep only what helped.
 
-Everything runs on your machine. The server has no telemetry and makes no network calls of
-its own. It runs the test command Claude gives it, with your permissions, several times.
+When four AI models optimized 89 correct solutions, they broke 13 without this tool and none with
+it. [All results and limits](https://github.com/yasarayhankaya/code-performance#readme).
+
+**What it runs:** the test or start command Claude gives it, several times, with your permissions.
+For a web service, it starts the service on your machine and sends it the requests you list.
+
+**What it downloads:** the first start gets the server and its Python packages from PyPI, at the
+exact versions in `uv.lock`. After that, the server makes no network calls of its own.
+
+**What it keeps:** measurements, the command and the project path, in a cache folder on your machine
+until you delete it. No telemetry, and nothing is sent to us. See the
+[privacy page](https://github.com/yasarayhankaya/code-performance/blob/main/PRIVACY.md).
 
 **Install:** `/plugin install code-performance --marketplace yasarayhankaya/code-performance`
 
@@ -24,3 +34,6 @@ not supported.
 **If the server doesn't start,** or you see `Executable not found in $PATH: uv`: check that `uv --version` works in the terminal you start
 Claude from. For anything else,
 [open an issue](https://github.com/yasarayhankaya/code-performance/issues).
+
+**Security problems:** please
+[report them privately](https://github.com/yasarayhankaya/code-performance/security/advisories/new).
