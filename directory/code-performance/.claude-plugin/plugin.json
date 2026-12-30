@@ -3,6 +3,23 @@
   "displayName": "Code Performance",
   "version": "0.2.0",
   "description": "Check whether a change made code faster or slower, by measuring CPU time and memory before and after. For web services, it compares the cost of each request and whether the responses changed. For slow code, tests, scripts and jobs, high memory use, services that cost too much to run, and cloud bills driven by compute.",
+  "keywords": [
+    "performance",
+    "optimization",
+    "optimize-code",
+    "speed-up",
+    "slow-code",
+    "efficiency",
+    "profiling",
+    "benchmark",
+    "cpu",
+    "memory",
+    "regression",
+    "web-service",
+    "api",
+    "cloud-cost",
+    "cost-optimization"
+  ],
   "author": {
     "name": "Yasar Ayhan Kaya"
   },
